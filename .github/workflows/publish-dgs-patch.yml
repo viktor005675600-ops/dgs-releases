@@ -22,12 +22,13 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           fetch() {
-            gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/$GITHUB_REPOSITORY/contents/$1?ref=$GITHUB_SHA"
+            curl --fail --silent --show-error --location --retry 2 --max-time 60 \
+              --oauth2-bearer "$GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/$1?ref=$GITHUB_SHA"
           }
           fetch queue/approved-release.txt > approval.txt
           test "$(wc -l < approval.txt)" -eq 1
-          IFS=' ' read -r build digest < approval.txt
+          IFS=' ' read -r build digest attempt < approval.txt
           [[ "$build" =~ ^[0-9]{3,6}$ ]]
           [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
           tag="v1.5.$build"
@@ -53,8 +54,9 @@ jobs:
           mkdir published-check
           for name in "$asset" "$checks"; do
             asset_id="$(jq -er --arg n "$name" '[.[] | select(.name == $n and .state == "uploaded")] | if length == 1 then .[0].id else error("Missing uploaded asset") end' assets.json)"
-            gh api -H 'Accept: application/octet-stream' \
-              "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "published-check/$name"
+            curl --fail --silent --show-error --location --retry 2 --max-time 60 \
+              --oauth2-bearer "$GH_TOKEN" -H 'Accept: application/octet-stream' \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "published-check/$name"
           done
           cmp "$checks" "published-check/$checks"
           (cd published-check && sha256sum --strict -c "$checks")
