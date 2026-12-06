@@ -37,16 +37,26 @@ jobs:
           fetch "queue/notes-$build.md" > notes.md
           printf '%s  %s\n' "$digest" "$asset" > "$checks"
           sha256sum --strict -c "$checks"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          list_matching() {
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate |
+              jq -s --arg t "$tag" '[.[][] | select(.tag_name == $t)]'
+          }
+          if [[ "$(list_matching | jq 'length')" != 0 ]]; then
             echo "Release already exists; left unchanged." >&2
             exit 1
           fi
           gh release create "$tag" "$asset" "$checks" --repo "$GITHUB_REPOSITORY" \
             --target main --draft --title "D.G.S. 1.5 ($build) · Накопительный патч" \
             --notes-file notes.md
+          rel_id="$(list_matching | jq -er 'if length == 1 and .[0].draft then .[0].id else error("Expected one draft") end')"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$rel_id/assets" > assets.json
           mkdir published-check
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
-            --pattern "$asset" --pattern "$checks" --dir published-check
+          for name in "$asset" "$checks"; do
+            asset_id="$(jq -er --arg n "$name" '[.[] | select(.name == $n and .state == "uploaded")] | if length == 1 then .[0].id else error("Missing uploaded asset") end' assets.json)"
+            gh api -H 'Accept: application/octet-stream' \
+              "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "published-check/$name"
+          done
           cmp "$checks" "published-check/$checks"
           (cd published-check && sha256sum --strict -c "$checks")
-          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$rel_id" \
+            -F draft=false --jq '{tag_name,draft,html_url}'
