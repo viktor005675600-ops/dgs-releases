@@ -1,0 +1,52 @@
+name: Publish approved D.G.S. patch
+on:
+  push:
+    branches: [dgs-release-queue]
+    paths: [queue/approved-release.txt]
+permissions:
+  contents: write
+concurrency:
+  group: dgs-release-queue
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'viktor005675600-ops/dgs-releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify the approved checksum and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() {
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/$1?ref=$GITHUB_SHA"
+          }
+          fetch queue/approved-release.txt > approval.txt
+          test "$(wc -l < approval.txt)" -eq 1
+          IFS=' ' read -r build digest < approval.txt
+          [[ "$build" =~ ^[0-9]{3,6}$ ]]
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          tag="v1.5.$build"
+          asset="DGS_1_5_${build}_Universal.dgspatch"
+          checks="DGS_1_5_${build}_SHA256.txt"
+          fetch "queue/$asset" > "$asset"
+          fetch "queue/notes-$build.md" > notes.md
+          printf '%s  %s\n' "$digest" "$asset" > "$checks"
+          sha256sum --strict -c "$checks"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; left unchanged." >&2
+            exit 1
+          fi
+          gh release create "$tag" "$asset" "$checks" --repo "$GITHUB_REPOSITORY" \
+            --target main --draft --title "D.G.S. 1.5 ($build) · Накопительный патч" \
+            --notes-file notes.md
+          mkdir published-check
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern "$asset" --pattern "$checks" --dir published-check
+          cmp "$checks" "published-check/$checks"
+          (cd published-check && sha256sum --strict -c "$checks")
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false
