@@ -38,18 +38,18 @@ jobs:
           fetch "queue/notes-$build.md" > notes.md
           printf '%s  %s\n' "$digest" "$asset" > "$checks"
           sha256sum --strict -c "$checks"
-          [[ "$build" == 415 && "$digest" == "e31aef422d92c989d28c7f52ea450e23b9e687e5efebdbb748b681b0ca800e0f" && "$attempt" == resume-415 ]]
-          title="D.G.S. 1.5 ($build) · Накопительный патч"
-          draft_url="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/untagged-b22e94cfe365fd112164"
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate > release-list.json
-          rel_id="$(jq -sr --arg tag "$tag" --arg url "$draft_url" --arg title "$title" --rawfile notes notes.md '
-            [.[][]] as $all |
-            if any($all[]; .tag_name == $tag and (.draft | not)) then error("Already public") else
-              [$all[] | select(.draft and .name == $title and (.tag_name == $tag or .html_url == $url)) |
-               select((.body | rtrimstr("\n")) == ($notes | rtrimstr("\n")))] |
-              if length == 1 then .[0].id else error("Expected exactly the approved 415 draft") end
-            end' release-list.json)"
-          [[ "$rel_id" =~ ^[0-9]+$ ]]
+          list_matching() {
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate |
+              jq -s --arg t "$tag" '[.[][] | select(.tag_name == $t)]'
+          }
+          if [[ "$(list_matching | jq 'length')" != 0 ]]; then
+            echo "Release already exists; left unchanged." >&2
+            exit 1
+          fi
+          gh release create "$tag" "$asset" "$checks" --repo "$GITHUB_REPOSITORY" \
+            --target main --draft --title "D.G.S. 1.5 ($build) · Накопительный патч" \
+            --notes-file notes.md
+          rel_id="$(list_matching | jq -er 'if length == 1 and .[0].draft then .[0].id else error("Expected one draft") end')"
           gh api "repos/$GITHUB_REPOSITORY/releases/$rel_id/assets" > assets.json
           mkdir published-check
           for name in "$asset" "$checks"; do
@@ -61,4 +61,4 @@ jobs:
           cmp "$checks" "published-check/$checks"
           (cd published-check && sha256sum --strict -c "$checks")
           gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$rel_id" \
-            -f tag_name="$tag" -F draft=false --jq '{tag_name,draft,html_url}'
+            -F draft=false --jq '{tag_name,draft,html_url}'
