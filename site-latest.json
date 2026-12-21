@@ -1,5 +1,5 @@
 {
-  "build": "2.2 (742)",
+  "build": "2.2 (743)",
   "downloads": [
     {
       "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_ARM64.apk",
@@ -20,9 +20,9 @@
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "history": [
     [
-      "2.2 (742)",
+      "2.2 (743)",
       "2026-12-21",
-      "Smart Update · Windows, Android 64, Android 32 · 11,05 МБ. Исправлена ширина кнопки возврата бойца из гарнизона в инвентаре. Механики, баланс и сохранения не изменены."
+      "Smart Update · Windows, Android 64, Android 32 · 11,05 МБ. Исправлено смещение крестика закрытия в меню онлайна: значок выровнен по центру кнопки. Игровые механики, сетевое соединение и сохранения не изменены."
     ],
     [
       "2.2 (721)",
@@ -32,14 +32,14 @@
   ],
   "archive": [
     {
-      "title": "Smart Update · 2.2 (742)",
+      "title": "Smart Update · 2.2 (743)",
       "date": "2026-12-21",
-      "bytes": 11047323,
+      "bytes": 11052661,
       "note": "Windows, Android 64, Android 32 · через игру"
     }
   ],
   "smartPatch": {
-    "id": 742,
+    "id": 743,
     "info": "Windows, Android 64, Android 32 · 11,05 МБ",
     "base": "2.2 (721)"
   }
