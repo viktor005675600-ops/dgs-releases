@@ -1,5 +1,5 @@
 {
-  "build": "2.2 (757)",
+  "build": "2.2 (764)",
   "downloads": [
     {
       "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_ARM64.apk",
@@ -20,9 +20,9 @@
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "history": [
     [
-      "2.2 (757)",
+      "2.2 (764)",
       "2026-12-22",
-      "Smart Update · Windows, Android 64, Android 32 · 11,65 МБ. D.G.S. 2.2 (757) — награда за срочную охоту\n\n• В карточке срочного заказа на мутантов до и после принятия теперь отображается фактическая награда с учётом надбавки за срочность.\n• Выплаты, условия заказов, сроки и формат сохранений не изменены."
+      "Smart Update · Windows, Android 64, Android 32 · 11,65 МБ. В офлайн-режиме «Война группировок» КПК во время активного выброса показывает «Нет сигнала» и снова доступен после выброса. Отсчёт выброса при этом продолжается."
     ],
     [
       "2.2 (721)",
@@ -32,14 +32,14 @@
   ],
   "archive": [
     {
-      "title": "Smart Update · 2.2 (757)",
+      "title": "Smart Update · 2.2 (764)",
       "date": "2026-12-22",
-      "bytes": 11649554,
+      "bytes": 11653062,
       "note": "Windows, Android 64, Android 32 · через игру"
     }
   ],
   "smartPatch": {
-    "id": 757,
+    "id": 764,
     "info": "Windows, Android 64, Android 32 · 11,65 МБ",
     "base": "2.2 (721)"
   }
