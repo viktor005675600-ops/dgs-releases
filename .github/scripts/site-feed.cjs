@@ -83,7 +83,10 @@ function patch(data,d,list){
  if(!release||release.draft||release.prerelease||!release.published_at)return
  for(const f of files)assert(release.assets.some(a=>a.browser_download_url===f.url&&a.size===f.bytes&&a.state==='uploaded'),'Missing patch file')
  const date=new Date(release.published_at).toISOString().slice(0,10)
- const version=data.downloads[0].version.replace(/\(\d+\)$/,'('+d.build+')')
+ const versions=files.map(f=>f.url.slice((root+release.tag_name+'/').length).match(/^DGS_(\d+)_(\d+)_(\d+)_.*\.dgspatch$/))
+ const explicit=versions[0]
+ if(versions.some(Boolean))assert(explicit&&Number(explicit[3])===d.build&&versions.every(v=>v&&v[1]===explicit[1]&&v[2]===explicit[2]&&Number(v[3])===d.build),'Inconsistent signed patch display version')
+ const version=explicit?explicit[1]+'.'+explicit[2]+' ('+d.build+')':data.downloads[0].version.replace(/\(\d+\)$/,'('+d.build+')')
  const unique=[...new Map(files.map(f=>[f.url,f])).values()]
  const size=f=>(f.bytes/1e6).toLocaleString('ru-RU',{maximumFractionDigits:2})+' МБ'
  const info=(files.every(f=>f.bytes===files[0].bytes)?files.map(f=>f.label).join(', ')+' · '+size(files[0]):files.map(f=>f.label+' '+size(f)).join(', '))
