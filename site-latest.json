@@ -1,5 +1,5 @@
 {
-  "build": "2.3 (788)",
+  "build": "2.3 (789)",
   "downloads": [
     {
       "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_ARM64.apk",
@@ -20,9 +20,9 @@
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "history": [
     [
-      "2.3 (788)",
+      "2.3 (789)",
       "2026-12-24",
-      "Smart Update · Windows, Android 64, Android 32 · 123,58 МБ. Проводник: исправлена блокировка перехода между локациями, когда в рюкзаке есть пси-блокада, запасной ПНВ или другие штатные предметы, которых не было в каталоге перехода. Предметы и действующие сохранения не нужно удалять."
+      "Smart Update · Windows, Android 64, Android 32 · 123,58 МБ. Увеличены стартовые окна «Истории Меченого», «Зова Припяти» и «Чистого неба». Синяя подложка заменена классической тёмной фактурой. Механики, сохранения и «Петля» не изменены."
     ],
     [
       "2.2 (721)",
@@ -32,14 +32,14 @@
   ],
   "archive": [
     {
-      "title": "Smart Update · 2.3 (788)",
+      "title": "Smart Update · 2.3 (789)",
       "date": "2026-12-24",
-      "bytes": 123575099,
+      "bytes": 123575925,
       "note": "Windows, Android 64, Android 32 · через игру"
     }
   ],
   "smartPatch": {
-    "id": 788,
+    "id": 789,
     "info": "Windows, Android 64, Android 32 · 123,58 МБ",
     "base": "2.2 (721)"
   }
