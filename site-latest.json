@@ -1,5 +1,5 @@
 {
-  "build": "2.5 (810)",
+  "build": "2.5 (811)",
   "downloads": [
     {
       "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_ARM64.apk",
@@ -20,9 +20,9 @@
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "history": [
     [
-      "2.5 (810)",
+      "2.5 (811)",
       "2026-12-31",
-      "Smart Update · Windows 495,51 МБ, Android 64 495,51 МБ, Android 32 495,51 МБ. D.G.S. 2.5 · Lost Alpha Beta. Секретная сюжетная ветка ещё не завершена. Исправлено резервное копирование сохранений Lost Alpha. Зимняя история «Тёплый след» доступна до 25 января 2027 года включительно. Старый онлайн сохранён."
+      "Smart Update · Windows 495,56 МБ, Android 64 495,56 МБ, Android 32 495,56 МБ. D.G.S. 2.5: открыт бета-тест Lost Alpha. При запуске игры появилась новая заставка."
     ],
     [
       "2.2 (721)",
@@ -32,21 +32,21 @@
   ],
   "archive": [
     {
-      "title": "Smart Update · 2.5 (810)",
+      "title": "Smart Update · 2.5 (811)",
       "date": "2026-12-31",
-      "bytes": 495506179,
+      "bytes": 495563129,
       "note": "Android 64, Android 32 · через игру"
     },
     {
-      "title": "Smart Update · 2.5 (810)",
+      "title": "Smart Update · 2.5 (811)",
       "date": "2026-12-31",
-      "bytes": 495506579,
+      "bytes": 495563393,
       "note": "Windows · через игру"
     }
   ],
   "smartPatch": {
-    "id": 810,
-    "info": "Windows 495,51 МБ, Android 64 495,51 МБ, Android 32 495,51 МБ",
+    "id": 811,
+    "info": "Windows 495,56 МБ, Android 64 495,56 МБ, Android 32 495,56 МБ",
     "base": "2.2 (721)"
   }
 }
