@@ -1,5 +1,5 @@
 {
-  "build": "2.5 (811)",
+  "build": "2.5 (812)",
   "downloads": [
     {
       "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_ARM64.apk",
@@ -20,9 +20,9 @@
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "history": [
     [
-      "2.5 (811)",
-      "2026-12-31",
-      "Smart Update · Windows 495,56 МБ, Android 64 495,56 МБ, Android 32 495,56 МБ. D.G.S. 2.5: открыт бета-тест Lost Alpha. При запуске игры появилась новая заставка."
+      "2.5 (812)",
+      "2027-01-01",
+      "Smart Update · Windows 495,64 МБ, Android 64 495,64 МБ, Android 32 495,64 МБ. D.G.S. 2.5 Beta. В Lost Alpha исправлен выбор Волка и других целей на карте. При перекрытии меток можно выбрать действие. Автосохранение по умолчанию каждые 2 минуты активной игры. Убраны неподдерживаемые быстрые команды, фон кнопок стал прозрачнее. Обновлены надписи при запуске игры."
     ],
     [
       "2.2 (721)",
@@ -32,21 +32,21 @@
   ],
   "archive": [
     {
-      "title": "Smart Update · 2.5 (811)",
-      "date": "2026-12-31",
-      "bytes": 495563129,
+      "title": "Smart Update · 2.5 (812)",
+      "date": "2027-01-01",
+      "bytes": 495637084,
       "note": "Android 64, Android 32 · через игру"
     },
     {
-      "title": "Smart Update · 2.5 (811)",
-      "date": "2026-12-31",
-      "bytes": 495563393,
+      "title": "Smart Update · 2.5 (812)",
+      "date": "2027-01-01",
+      "bytes": 495637348,
       "note": "Windows · через игру"
     }
   ],
   "smartPatch": {
-    "id": 811,
-    "info": "Windows 495,56 МБ, Android 64 495,56 МБ, Android 32 495,56 МБ",
+    "id": 812,
+    "info": "Windows 495,64 МБ, Android 64 495,64 МБ, Android 32 495,64 МБ",
     "base": "2.2 (721)"
   }
 }
